@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact hinted-loader boundary: OptimalOTS loadView agrees with initialState at signature length, length registers exact with sentinel collision at 5505 bits",
+  "claim": "For every image, public key, message and view in the pinned OptimalOTS library, the hinted RISC-V loader loadView equals the deterministic loader initialState whenever the view length is at most maxSignatureBits = 5504, so a deterministic-track verifier image reads a signature-length view exactly as the raw signature. Both length registers are exact: loadView sets a3 to min view.length (maxViewBits + 1) with maxViewBits = 1048576, and initialState sets a3 to min view.length (maxSignatureBits + 1). The two registers agree if and only if view.length <= maxSignatureBits + 1 = 5505, exhibiting the exact sentinel collision one bit past the signature cap and proving every longer view is distinguished by a3 alone. Finally decision o = some true if and only if o = some (true, c) for some cycle count c. Signature tuple: this is a loader-boundary law for the pinned RISC-V verifier, not a parameter set, so no (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) tuple is claimed and no FORS predicate is used.",
+  "novelty": "Four-layer check on 2026-12-14: all 1236 open and merged PR titles in MuncleUscles/post-quantum-signatures contain no loadView, initialState or hinted-loader result; GitHub issue search over PR bodies for loadView, initialState and hinted loader returns zero PRs; the credited research tree on research (568 submissions, 509 artifacts) mentions loadView only inside the ots-upper-riscv-hint-309 certificate artifact, with no loader-agreement or length-register record; and in the pinned OptimalOTS library at 8b140a99 the importable RiscvHint module defines loadView, maxViewBits and decision with no theorem about them. The non-importable script formal/scripts/check-riscv-hint.lean does prove the one-direction loader agreement at signature length and one sentinel-register example, disclosed as prior art; the new content is the exact register formulas for both loaders at every length, the iff characterization of register agreement with the 5505-bit sentinel collision, and the exact acceptance characterization of decision, none of which appears in the script or the importable modules.",
+  "prior_art": [
+    {
+      "reference": "leanEthereum/ots.golf-dev@8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c formal/OptimalOTS/RiscvHint.lean loadView/maxViewBits/decision and formal/OptimalOTS/RiscvMachine.lean initialState",
+      "relationship": "Pinned Policy v7 definitions being related: the hinted view loader, the deterministic signature loader, their length caps and the run decision projection."
+    },
+    {
+      "reference": "leanEthereum/ots.golf-dev@8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c formal/scripts/check-riscv-hint.lean loadView_eq_initialState",
+      "relationship": "Non-importable boundary-test script proving only the one-direction agreement at signature length and a single truncated-view register example; disclosed here and extended to exact registers at every length and the register-agreement iff."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited ots-upper-riscv-hint-309",
+      "relationship": "Credited hinted RISC-V certificate whose artifact uses loadView internally; it states no loader-agreement, length-register or sentinel-collision law."
+    }
+  ],
+  "research_direction": "Exact machine-checked loader-boundary laws for the pinned OptimalOTS hinted RISC-V verifier.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/RiscvHint.lean",
+        "title": "OptimalOTS hinted RISC-V submissions and view loader",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Defines loadView, maxViewBits and decision, and states that the two loaders agree on signature-length views.",
+        "priority_evidence": "Pinned Policy v7 library commit 8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/RiscvMachine.lean",
+        "title": "OptimalOTS RISC-V machine and deterministic loader",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Defines initialState, the deterministic loader whose length register caps at maxSignatureBits + 1.",
+        "priority_evidence": "Pinned Policy v7 library commit 8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c."
+      }
+    ],
+    "discovery_basis": "Anti-duplicate search on 2026-12-14: all 1236 post-quantum-signatures PR titles (open and merged), PR-body search for loadView/initialState/hinted loader (zero hits), credited research tree (568 submissions, 509 artifacts, loadView only inside the hint-309 certificate), and grep of the pinned OptimalOTS library at 8b140a99 including Witnesses and scripts. Loader agreement in one direction exists only in the non-importable check script; no exact register formulas or register-agreement iff were found."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-hinted-loader-exact.json",
+    "reproduce": "Run pnp check research/submissions/optimalots-hinted-loader-exact.json --lean with the pinned Policy v7 verifier; the version-2 bundle imports OptimalOTS.RiscvHint and proves Contribution.result. A core-Lean stub with the loader definitions copied in shape also typechecks under Lean 4.36.0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the exact hinted/deterministic loader agreement at signature length, both exact length-register formulas, the register-agreement iff with its 5505-bit sentinel collision, and the exact decision characterization over the pinned definitions, with the four-layer anti-duplicate check recorded in the novelty field."
+  },
+  "limitations": "This is a loader-boundary law for the pinned OptimalOTS definitions only. It does not prove verifier correctness, security or cycle bounds, does not separate the two loaders' memory at exactly 5505 bits (where the length registers collide), and the one-direction agreement at signature length already exists in the non-importable check script as disclosed; the claimed novelty is the exact registers at every length and the iff characterization."
+}
