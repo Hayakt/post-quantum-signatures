@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Formal: exact total squared digit product over ordered distinct chain pairs of every constant-sum WOTS+C layer",
+  "claim": "For every radix w, chain count k and digit sum T, summing over all codewords a of the constant-sum WOTS+C layer (Fin k -> Fin w, digit sum T) and over all ordered pairs of distinct chains i != j, the total of (a i * a j)^2 equals k*(k-1) times the sum over attainable digit values u <= T, v <= T-u (u,v < w) of (u*v)^2 times the cardinality of the same-radix layer on the remaining k-2 chains with digit sum T-u-v. This evaluates the mixed fourth moment sum a_i^2 a_j^2 (i != j) exactly for all parameters, packaged with OptimalOTS DAG disclosure antitonicity. Verified numerically by full enumeration for w<5, k<6, T<10 before formalising.",
+  "novelty": "Four-layer check 2026-12-16: (1) all 2387 open+closed PR titles on the track contain no squared-product / adjacent-squared total; (2) same-family bodies: adjacent-product total (PR 1496) evaluates sum a_i a_{i+1}, adjacent-pair-sum census (1548) and adjacent absolute difference (2013) determine adjacent min/max but not the squared product, and the third/fourth-order moment law (787) proves sum z_i^2 z_j^2 is a free parameter not determined by lower moments without evaluating it; (3) credited records contain no squared-product total (search of the research tree for the statistic is empty); (4) no library theorem states it. The squared product is not a linear combination of the credited pair-sum, product, absolute-difference or power-sum totals.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/787",
+      "relationship": "Credited third/fourth-order moment law: proves the mixed fourth moment sum z_i^2 z_j^2 is a free parameter of the layer, determined by no lower moment, but does not evaluate it. This submission evaluates the uncentred mixed fourth moment exactly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1496",
+      "relationship": "Credited exact adjacent-product total sum a_i a_{i+1}; first-order in each digit, does not determine the squared product."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1998",
+      "relationship": "Credited exact total sum of digit cubes; single-coordinate third power sum, no two-coordinate statistic."
+    }
+  ],
+  "research_direction": "Exact aggregate statistics and mixed moments of WOTS+C constant-sum codeword layers.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Chosen after live four-layer gap-check on 2026-12-16 (2387 PR titles, same-family bodies 787/1496/1548/2013, credited records, library); identity verified numerically by full enumeration w<5,k<6,T<10; proof written from scratch by coordinate-permutation symmetry and two-coordinate fiber deletion."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-squared-product-total.json",
+    "reproduce": "Run pnp check research/submissions/wotsc-squared-product-total.json --lean for isolated Lean 4.36.0 verification, or pnp preflight on the PR for the hosted 6-checker. The identity also checks by brute-force enumeration for small (w,k,T)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the exact squared digit product total over ordered distinct chain pairs of every constant-sum WOTS+C layer, by coordinate-permutation symmetry and two-coordinate fiber deletion, packaged with OptimalOTS DAG disclosure antitonicity. AI-assisted (Muse Spark via Muse harness, directed by the wallet owner)."
+  },
+  "limitations": "Exact identity for the constant-sum layer only; no distributional, asymptotic or security claim, and no claim about any specific deployed parameter set beyond instantiation."
+}
