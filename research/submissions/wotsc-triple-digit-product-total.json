@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Formal: exact total digit product over ordered triples of pairwise distinct chains of every constant-sum WOTS+C layer",
+  "claim": "For every radix w, chain count k and digit sum T, summing over all codewords a of the constant-sum WOTS+C layer (Fin k -> Fin w, digit sum T) and over all ordered triples of pairwise distinct chains i, j, l, the total of a i * a j * a l equals k*(k-1)*(k-2) times the sum over attainable digit values u <= T, v <= T-u, t <= T-u-v (u,v,t < w) of u*v*t times the cardinality of the same-radix layer on the remaining k-3 chains with digit sum T-u-v-t. This evaluates the mixed third moment over pairwise distinct chains exactly for all parameters, packaged with OptimalOTS DAG disclosure antitonicity (evaluated is antitone in the disclosed set).",
+  "novelty": "Four-layer check 2026-12-16: (1) all 2394 open+closed PR titles on the track contain no triple-product / three-distinct-chain product total; (2) same-family bodies: the credited third/fourth-order moment law (PR 787) determines the centred triple correlation only up to the unevaluated skewness sum sum z_i^3, the digit-product law (1476) evaluates the full product over all chains of the unrestricted cube, not the distinct-triple moment of the constant-sum layer, and the squared-product total (2390, open) is the mixed fourth moment over pairs; (3) credited records in the research tree (1570 paths) contain no triple-product slug or statement; (4) the pinned library (OptimalOTS.Dag, HashSignatures) contains no such layer statistic. The exact fiber evaluation u*v*t*|layer (k-3)| is new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/787",
+      "relationship": "Credited third/fourth-order moment law: proves (v-1)(v-2)*sum z_i z_j z_k = 2*sum z_i^3 for centred digits, determining the triple correlation only up to the unevaluated skewness sum. This submission evaluates the uncentred distinct-triple product total exactly via three-coordinate fibers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2390",
+      "relationship": "Open squared digit product total over ordered distinct chain pairs (mixed fourth moment); different order and arity, no overlap in statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1476",
+      "relationship": "Credited digit-product law for the unrestricted digit cube; not the constant-sum layer distinct-triple moment."
+    }
+  ],
+  "research_direction": "Exact aggregate statistics and mixed moments of WOTS+C constant-sum codeword layers.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Chosen after live four-layer gap-check on 2026-12-16 (2394 PR titles, same-family bodies 787/1476/2390, credited research tree, pinned library); identity verified numerically by full enumeration w<5,k<7,T<11; proof written from scratch by coordinate-permutation symmetry and three-coordinate fiber deletion."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-triple-digit-product-total.json",
+    "reproduce": "Run pnp check research/submissions/wotsc-triple-digit-product-total.json --lean for isolated Lean 4.36.0 verification, or pnp preflight on the PR for the hosted 6-checker. The identity also checks by brute-force enumeration for small (w,k,T)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the exact digit product total over ordered triples of pairwise distinct chains of every constant-sum WOTS+C layer, by coordinate-permutation symmetry and three-coordinate fiber deletion, packaged with OptimalOTS DAG disclosure antitonicity. AI-assisted (Muse Spark via Muse harness, directed by the wallet owner)."
+  },
+  "limitations": "Exact identity for the constant-sum layer only; no distributional, asymptotic or security claim, and no claim about any specific deployed parameter set beyond instantiation."
+}
