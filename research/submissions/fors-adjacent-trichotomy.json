@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact adjacent trichotomy census of pinned leanSPHINCS FORS leaf-index tuples: asc/desc/eq totals, reversal, sharp 23 (formal)",
+  "claim": "ForsAdjacentTrichotomy.result proves in Lean 4.36 over Statement.LeanSphincs (pinned Sphincs.forsTreeCount=24, Sphincs.forsTreeHeight=10) the exact adjacent-order trichotomy census of FORS leaf-index tuples: for every length k+1 and alphabet size m, asc+desc+eqAdj=k with each count at most k; asc=k iff strictly increasing, desc=k iff strictly decreasing, eqAdj=k iff constant on adjacent pairs; reversal swaps asc and desc and fixes eqAdj; exact totals over all tuples totalAsc=totalDesc=k*choose(m,2)*m^(k-1) and totalEq=k*m^k; pinned at 24 trees and 1024 leaves the ascent and descent totals are each 23*523776*1024^22 and the adjacent-equality total is 23*1024^23, with sharp witnesses attaining 23 ascents, 23 descents, and 23 equalities respectively.",
+  "novelty": "Four-layer check 2026-12-18: (1) all 2706 open+closed PR titles on the track contain no FORS adjacent ascent/descent trichotomy; adjacent-order titles are constant-sum WOTS+C layers (#1147 credited, #1486, #973). (2) Bodies of same-family open PRs checked: #2384 run law counts adjacent changes vs equalities for instance transcripts but does not split changes into ascents vs descents, give reversal symmetry, or extremal iff characterizations; #2504/#2554 FORS recombination/omission are different statistics. (3) Credited records on research contain wotsc-adjacent-order-trichotomy (constant-sum digit layer, different object) and fors-distinct-instance-profile, no FORS leaf-index adjacent trichotomy. (4) Pinned Statement.LeanSphincs/HashSignatures/LeanXmss sources contain no ascent/descent/adjacent theorem. The new content is the exact three-way split with totals at every (k,m), reversal symmetry, and sharp pinned numbers for the 24x1024 FORS shape.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2384",
+      "relationship": "Open FORS/XMSS run law: adjacent change count distribution; does not split ascents from descents or prove reversal/extremal iff laws proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1147",
+      "relationship": "Credited adjacent-order trichotomy of constant-sum WOTS+C layers; different object (digit layer with fixed sum) from unrestricted FORS leaf-index tuples."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/851",
+      "relationship": "Credited FORS/XMSS collision-pair law over transcripts; pairwise collisions at any distance, not adjacent ascents/descents/equalities."
+    }
+  ],
+  "research_direction": "Exact adjacent-order statistics of pinned leanSPHINCS FORS leaf-index tuples at the 24-tree, 1024-leaf shape.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM",
+        "title": "Sphincs.chainCount/targetSum and HashSig.chainLength",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned WOTS+C layer parameters 64 chains, digit cap 4, target sums 128 and 133.",
+        "priority_evidence": "Statement.LeanSphincs imports Statement.HashSignatures; chainCount=64, targetSum=128."
+      }
+    ],
+    "discovery_basis": "Chosen after live four-layer gap-check 2026-12-18 (2702 PR titles, same-family bodies #1147/#1500/#2422, 605 credited records, 546 artifacts); formula and pinned totals cross-checked against independent DP over positions and brute force for w<5, v<7, all T and t."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fors-adjacent-trichotomy.json",
+    "reproduce": "Run pnp check research/submissions/fors-adjacent-trichotomy.json --lean for isolated Lean 4.36 verification of ForsAdjacentTrichotomy.result; local stub typecheck with Sphincs.forsTreeCount=24 and forsTreeHeight=10 is clean with standard axioms."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the FORS adjacent trichotomy census, reversal symmetry, exact totals, and sharp pinned witnesses."
+  },
+  "limitations": "Combinatorial census of leaf-index tuples modelled as uniform over Fin 24 -> Fin 1024; no direct security, forgery, or gas claim. Totals are exact counts over all tuples, not probabilities under the digest distribution."
+}
